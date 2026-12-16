@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "All-Abelian-Groups Upper Bound C_3b <= 414 / 227"
+  description: >-
+    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization establishing an
+    exact rational upper bound on the Kakeya-type sum-difference constant
+    C_3b = SD({0, 1, infty}; -1) (teorth/optimizationproblems constant 3b).
+    Using Shannon inequalities on an extended system of conditionally copied
+    variables over exact Z-span vertex-coordinate linear forms (without
+    assuming the absence of 2-torsion, without separately supplied non-Shannon
+    inequalities, and without floating-point arithmetic), the proof establishes
+    for every abelian group G : Type (including R, Z, and F_2^n) and all finite
+    subsets A, B subset G and E subset A x B:
+      |A -_E B| <= |A|^(156/227) * |B|^(144/227) * |A +_E B|^(114/227)
+                <= max(|A|, |B|, |A +_E B|)^(414/227),
+    yielding 1 <= C_3b <= 414/227 = 1.8237885462555... < 1823789/1000000
+    < 209357544569848128/114631769327023765 = 1.8263483657... Verified on
+    Mathlib v4.36.0 using only standard axioms [propext, Classical.choice,
+    Quot.sound] without native_decide.
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+    - "math.IT"
+  msc2020:
+    - "11B30"
+    - "11P70"
+    - "94A17"
+
+sources:
+  - title: "All-Abelian-Groups Upper Bound C_3b <= 414 / 227"
+    authors:
+      - "G. Du"
+    type: "original-proof"
+    location: "Challenge.lean: C3bKakeya.c3b_kakeya_upper_bound"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Exact rational Shannon-inequality dual certificate (on an extended
+      conditional-copy system) with 6 root vertices, 2 conditional-copy pages,
+      65 subspaces, 18 equality rules, and 43 Shannon submodularity/slope rules
+      verifying 227 H(X, Y) <= 156 H(X) + 144 H(Y) + 114 H(X + Y) for every
+      difference-injective pair (X, Y) in every abelian group G : Type.
+  - title: "A New Record for the Katz-Tao Sum-Difference Exponent"
+    authors:
+      - "Atrin Farnamfar"
+    id: "doi:10.5281/zenodo.23714415"
+    type: "other"
+    location: "https://doi.org/10.5281/zenodo.23714415"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes the previous best unstarred tabulated upper bound
+      C_3b <= 209357544569848128 / 114631769327023765 (1.8263483657...) in
+      abelian groups without 2-torsion, and
+      10304335425987192362 / 5641833174538280329 (1.8264161855... < 1.82641619)
+      in all abelian groups ([F2026]).
+  - title: "Exact pure-Shannon proof of C_3b <= 122/67 via 7-vertex conditional-copy exchangeability (Q7)"
+    authors:
+      - "Rahim Iqbal"
+    id: "https://github.com/abdulrahimiqbal/verified-world-records/tree/00d4e4acac99c86358b61959a5b7b0019b10a453/examples/c3b_katz_tao"
+    type: "other"
+    location: "https://github.com/abdulrahimiqbal/verified-world-records/tree/00d4e4acac99c86358b61959a5b7b0019b10a453/examples/c3b_katz_tao"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Tighter unrefereed starred candidate [Iqb2026f] giving 122/67 (approx. 1.82089552*)."
+  - title: "Breaking the Pure-Shannon Barrier for the Katz-Tao Sum-Difference Exponent C_3b via Two Matus Cuts on the Seven-Vertex Coupling"
+    authors:
+      - "Lluís Eriksson"
+    id: "https://airr.science/papers/ARR-2026-475Q9MVKSK8HXS82/"
+    type: "other"
+    location: "https://airr.science/papers/ARR-2026-475Q9MVKSK8HXS82/"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Tighter unrefereed starred candidate [Eri3b2026] giving 1002539/550576
+      (approx. 1.82089121* < 1.82089122).
+  - title: "Bounds on arithmetic projections, and applications to the Kakeya conjecture"
+    authors:
+      - "Nets Hawk Katz"
+      - "Terence Tao"
+    id: "doi:10.4310/mrl.1999.v6.n6.a3"
+    type: "paper"
+    location: "https://doi.org/10.4310/mrl.1999.v6.n6.a3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Establishes the classical Katz-Tao upper bound C_3b <= 11/6."
+  - title: "On the dimension of Kakeya sets and related maximal inequalities"
+    authors:
+      - "Jean Bourgain"
+    id: "doi:10.1007/s000390050087"
+    type: "paper"
+    location: "https://doi.org/10.1007/s000390050087"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Connects sum-difference inequalities to Kakeya set dimension bounds."
+  - title: "Optimization Problems: Constant 3b (Kakeya-type sum-difference constant)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/3b.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/3b.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Public problem table defining C_3b and tracking upper and lower bounds."
+
+status:
+  scope: >-
+    Complete formal proof of C3bKakeya.c3b_kakeya_upper_bound on Mathlib
+    v4.36.0 using only [propext, Classical.choice, Quot.sound], with zero
+    sorry outside the Comparator placeholder in Challenge.lean. Includes a
+    finite discrete Shannon entropy library (Entropy.lean), pure-Z
+    vertex-coordinate copy-tower checker (CopyTowerChecker.lean), kernel-reduced
+    certificate check via rfl (CertData.lean), and difference-injective coupling
+    in abelian groups (Soundness.lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "C3bKakeya.c3b_kakeya_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline exact-rational linear-programming search generated the 6-vertex,
+        2-page certificate outside Lean; separately, AI-assisted Lean 4.36.0
+        formalization and tactic proof synthesis built the finite Shannon
+        entropy library, copy-tower checker, soundness proof, and rfl-checked
+        certificate verification.
+
+related_formalizations:
+  - id: "https://github.com/abdulrahimiqbal/verified-world-records/tree/00d4e4acac99c86358b61959a5b7b0019b10a453/examples/c3b_katz_tao"
+    relationship: "independent"
+    note: "Standalone zero-Mathlib (Init-only) Lean 4.36.0 formalization of the tighter starred bound 122/67 ([Iqb2026f], per constants/3b.md)."
+  - id: "https://github.com/lluiseriksson/c3b-katz-tao-world-record/tree/5ac7cf200774f73eb1b28bcb3aa6d605844ab1eb"
+    relationship: "independent"
+    note: "Contains a standalone Init-only Lean 4.36.0 proof for the tighter starred bound 1002539/550576 ([Eri3b2026], per constants/3b.md)."
+
+fidelity:
+  divergences: >-
+    (1) C_3b is defined as sInf {c : R | IsAdmissibleKakeyaExp c}, whereas
+    constants/3b.md writes "least exponent"; attainment of the infimum is not
+    asserted separately, while TargetStatement explicitly proves BddBelow,
+    1 <= C_3b, and C_3b <= 414/227. (2) The universal abelian-group clauses of
+    TargetStatement quantify over G : Type (universe 0), which covers R, Z, and
+    every finite abelian group up to equivalence. (3) The proved upper bound
+    remains above known lower bounds (around 1.77898884) and does not determine
+    the exact value of C_3b.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Mechanically checked in Lean 4.36.0 under standard axioms [propext,
+    Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "C3bKakeya"
+  statements:
+    - source: "teorth/optimizationproblems constant 3b (Kakeya-type sum-difference constant)"
+      lean: "C3bKakeya.c3b_kakeya_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves weighted and unweighted all-abelian-group bounds (G : Type),
+        BddBelow and 1 <= C_3b, and C_3b <= 414/227 < 1823789/1000000
+        < 209357544569848128/114631769327023765.
+    - source: "Weighted partial sum-difference inequality for abelian groups"
+      lean: "C3bKakeya.c3b_weighted_all_groups"
+      module: "Solution"
+      status: "proved"
+      note: "Valid in every abelian group G : Type without assuming the absence of 2-torsion."
+    - source: "Generic certificate soundness theorem"
+      lean: "C3bKakeya.checkC3bCert_sound"
+      module: "C3bKakeya.Soundness"
+      status: "proved"
+      note: >-
+        Generic soundness theorem taking any certificate cert satisfying
+        checkC3bCert cert = true; instantiating with c3bCertData_valid yields
+        227 H(X, Y) <= 156 H(X) + 144 H(Y) + 114 H(X + Y) for every
+        difference-injective pair.
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0. Draws on the Kakeya sum-difference
+  and entropic additive combinatorics literature of Bourgain (1999), Katz and
+  Tao (1999), and Farnamfar (2026).
