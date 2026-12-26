@@ -1,0 +1,189 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Kakeya Sum-Difference Constant Lower Bound C_3b >= log_2(2 * sqrt(3))"
+  description: >-
+    Lean 4.36.0 + Mathlib v4.36.0 formalization establishing the lower bound
+    C_3b >= log_2(2 * sqrt(3)) = 1 + (log 3)/(2 * log 2) (approx. 1.79248125)
+    on the Kakeya-type sum-difference constant C_3b = SD({0, 1, infty}; -1)
+    (teorth/optimizationproblems constant 3b). The proof couples a discrete
+    two-parity Gaussian distribution over Z^2 with exact type classes, random
+    linear hashing over ZMod q, base-M Freiman embeddings into R, and elementary
+    finite-sum discrete Gaussian asymptotics (without MeasureTheory), deriving
+    Nonempty, BddBelow, log_2(2 * sqrt(3)) <= C_3b, 17924812/10000000 < C_3b,
+    and 177898884/100000000 < C_3b.
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+    - "math.IT"
+  msc2020:
+    - "11B30"
+    - "11P70"
+    - "94A17"
+
+sources:
+  - title: "A Gaussian lower bound for the sum-difference constant"
+    authors:
+      - "Tristan Shin"
+    id: "https://github.com/tristanshin/WebsiteFiles/blob/7ad8482bfc005dbf649adf51adca7b46f69221c6/papers/DRAFT_sumdiff_lowerbound.pdf"
+    type: "other"
+    location: "https://github.com/tristanshin/WebsiteFiles/blob/7ad8482bfc005dbf649adf51adca7b46f69221c6/papers/DRAFT_sumdiff_lowerbound.pdf"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Draft paper establishing the same Gaussian lower bound C_3b >= log_2(2 * sqrt(3))
+      ([Shi2026-3b]). This Lean formalization proves the same value independently via
+      exact finite type classes, ZMod q linear hashing, and elementary finite-sum discrete
+      Gaussian asymptotics (without MeasureTheory or Stirling approximations).
+  - title: "A common construction for the Katz-Tao exponent and repeated GHZ"
+    authors:
+      - "singletaps"
+    id: "doi:10.5281/zenodo.25416887"
+    type: "other"
+    location: "https://doi.org/10.5281/zenodo.25416887"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Independently derives the lower bound log_2(2 * sqrt(3)) for C_3b ([ST2026-3b])
+      from a repeated GHZ construction with a companion Lean formalization.
+  - title: "Lower bound for the Kakeya sum-difference constant"
+    authors:
+      - "Mosaic Intelligence"
+    id: "doi:10.5281/zenodo.20794135"
+    type: "other"
+    location: "https://doi.org/10.5281/zenodo.20794135"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Previous best unstarred tabulated lower bound 1.77898884 ([MI2026]) on
+      teorth/optimizationproblems constant 3b.
+  - title: "On the arithmetic Kakeya conjecture of Katz and Tao"
+    authors:
+      - "Ben Green"
+      - "Imre Z. Ruzsa"
+    id: "doi:10.1007/s10998-018-0270-z"
+    type: "paper"
+    location: "https://doi.org/10.1007/s10998-018-0270-z"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Foundational bounds and constructions for the Katz-Tao sum-difference constant ([GR2019])."
+  - title: "New counterexamples for sums-differences"
+    authors:
+      - "Marius Lemm"
+    id: "doi:10.1090/s0002-9939-2015-12603-2"
+    type: "paper"
+    location: "https://doi.org/10.1090/s0002-9939-2015-12603-2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Earlier constructive lower bounds on the Kakeya sum-difference exponent ([L2015])."
+  - title: "Optimization Problems: Constant 3b (Kakeya-type sum-difference constant)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/3b.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/3b.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Public problem table defining C_3b and tracking upper and lower bounds."
+
+status:
+  scope: >-
+    Formal proof of C3bKakeya.c3b_kakeya_lower_bound in Lean 4.36.0 on Mathlib
+    v4.36.0 with zero sorry outside Challenge.lean (one Comparator placeholder sorry).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "C3bKakeya.c3b_kakeya_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        AI-assisted mathematical proof structuring, Lean 4.36.0 formalization,
+        and tactic synthesis for the Freiman embedding, exact type-class bounds,
+        ZMod q linear hashing, discrete entropy inequality, and elementary finite-sum
+        discrete Gaussian asymptotics.
+
+related_formalizations:
+  - id: "https://github.com/singletaps/ghz-sum-difference/blob/99add087d89a9c63cc22c74440b671d1c708a5ac/lean/Public.lean"
+    relationship: "independent"
+    note: >-
+      Independent Lean formalization of the same log_2(2 * sqrt(3)) lower bound
+      via a repeated GHZ construction ([ST2026-3b]).
+  - id: "https://github.com/math-optimization-problems/c3b-kakeya-sum-difference/tree/f085c8f90ddfc68273feee05b121a921342d963b/upper-bound-lean"
+    relationship: "other"
+    note: >-
+      Companion upper-bound formalization (C_3b <= 414/227) in the same repository
+      sharing the identical C3bKakeya definitions (graphSum, graphDiff,
+      IsAdmissibleKakeyaExp, C_3b).
+
+fidelity:
+  divergences: >-
+    (1) C_3b is defined as sInf {c : R | IsAdmissibleKakeyaExp c}, matching the
+    companion upper-bound package, whereas constants/3b.md writes "least exponent";
+    attainment of the infimum is not asserted separately, while TargetStatement
+    explicitly establishes Nonempty, BddBelow, and log_2(2 * sqrt(3)) <= C_3b.
+    (2) The finite-set definition quantifies over finite subsets A, B of R; the
+    constructions are built in Z^N and embedded via a base-M Freiman isomorphism
+    into R.
+
+review:
+  status: "unreviewed"
+  notes: "Awaiting external review."
+
+alignment:
+  namespace: "C3bKakeya"
+  statements:
+    - source: "teorth/optimizationproblems constant 3b lower bound"
+      lean: "C3bKakeya.c3b_kakeya_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves ∀ c, IsAdmissibleKakeyaExp c → log_2(2 * sqrt(3)) ≤ c, Nonempty,
+        BddBelow, log_2(2 * sqrt(3)) ≤ C_3b, 17924812/10000000 < C_3b, and
+        177898884/100000000 < C_3b.
+    - source: "Discrete entropy-to-exponent inequality on Z^2"
+      lean: "C3bLower.entropy_ineq_real"
+      module: "C3bLower.EntropyLimit"
+      status: "proved"
+      note: >-
+        Converts any finitely supported probability law on Z^2 into the fiber-subtraction
+        inequality 2 * H(X - Y) - H(X, Y) <= c * (max(H(X), H(Y), H(X + Y)) + H(X - Y) - H(X, Y))
+        (assuming 0 < max(H(X), H(Y), H(X + Y)) + H(X - Y) - H(X, Y)) for every
+        admissible exponent c.
+    - source: "Asymptotic discrete Gaussian lower bound"
+      lean: "C3bLower.kakeya_lower_bound_all"
+      module: "C3bLower.GaussianLimit"
+      status: "proved"
+      note: >-
+        Evaluates the two-parity discrete Gaussian family via elementary finite-sum
+        limits to obtain Real.log (2 * Real.sqrt 3) / Real.log 2 ≤ c.
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0. Draws on the Kakeya sum-difference
+  literature of Lemm (2015), Green and Ruzsa (2019), Mosaic Intelligence (2026),
+  Shin (2026), and singletaps (2026).
